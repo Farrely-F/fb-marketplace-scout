@@ -5,15 +5,26 @@ Browser extension (Chrome MV3, Firefox best-effort) that adds seen-tracking, new
 > **Status: MVP, verified live against Facebook Marketplace (feed time filtering, card-text parsing, detail-page seller/time).** Facebook's DOM is obfuscated and changes; see [limitations](#limitations) and `docs/02-feasibility.md` (claims tagged `[V]` still need a live check).
 
 ## Quick installation
-Requires [Node.js](https://nodejs.org) 18+ and Chrome (or any Chromium browser).
 
+### Option A: no git, no Node.js (recommended)
+1. Download `marketplace-scout-<version>-chrome.zip` from the [latest release](https://github.com/Farrely-F/fb-marketplace-scout/releases/latest).
+2. Unzip it into a folder you will keep (Chrome loads the extension from that folder, so don't delete it).
+3. Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked** and select the unzipped folder.
+4. Open [facebook.com/marketplace](https://www.facebook.com/marketplace). The extension is active.
+
+To update, download the newer zip, replace the folder contents and click the reload icon on the extension card.
+
+### Option B: build from source
+Requires [Node.js](https://nodejs.org) 18+. Either `git clone https://github.com/Farrely-F/fb-marketplace-scout.git` or use **Code → Download ZIP** on GitHub (no git needed), then:
 ```
-git clone https://github.com/Farrely-F/fb-marketplace-scout.git
 cd fb-marketplace-scout
 npm install
 npm run build
+npm run zip              # optional: produces .output/marketplace-scout-<version>-chrome.zip
 ```
-Then open `chrome://extensions`, enable **Developer mode**, click **Load unpacked** and select the `.output/chrome-mv3` folder. Open [facebook.com/marketplace](https://www.facebook.com/marketplace) and the extension is active. Firefox and the verification checklist: see [Install](#install-development-build).
+Load `.output/chrome-mv3` as in step 3 above. Firefox and the verification checklist: see [Install](#install-development-build).
+
+**Version:** 0.1.0 (see [releases](https://github.com/Farrely-F/fb-marketplace-scout/releases)).
 
 ## Features
 | | What it does | Honest limits |
